@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-forest: #166534;
+  --color-forest-light: #1a7a3d;
+  --color-teal: #0F766E;
+  --color-teal-light: #14907e;
+  --color-saffron: #F59E0B;
+  --color-saffron-light: #FBBF24;
+  --color-cream: #F8F5ED;
+  --color-cream-dark: #EFE9D8;
+  --color-primary-text: #17221B;
+  --color-muted: #647067;
+  --color-error: #DC2626;
+  --color-success: #16A34A;
+  --font-sans: 'Manrope', 'Inter', 'Noto Sans Telugu', system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F8F5ED;
+  color: #17221B;
+  font-family: 'Manrope', 'Inter', 'Noto Sans Telugu', system-ui, sans-serif;
+}
+
+/* Subtle pattern overlay */
+.bg-pattern {
+  background-image: radial-gradient(circle at 1px 1px, rgba(22, 101, 52, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F8F5ED;
+}
+::-webkit-scrollbar-thumb {
+  background: #647067;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #17221B;
+}
+
+/* Voice button pulse animation */
+@keyframes voice-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(15, 118, 110, 0); }
+}
+.voice-pulse {
+  animation: voice-pulse 2s ease-in-out infinite;
+}
+
+/* Landing page phone mockup waveform */
+@keyframes waveform {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+.waveform-bar {
+  animation: waveform 1.2s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+/* ─── ACCESSIBILITY & KEYBOARD FOCUS ─── */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid #166534;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── PRINT OPTIMIZATIONS ─── */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+  }
+
+  /* Hide app navigation & shell elements */
+  aside,
+  header,
+  nav,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .bg-pattern {
+    background-image: none !important;
+  }
+
+  /* Ensure background gradients print correctly */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

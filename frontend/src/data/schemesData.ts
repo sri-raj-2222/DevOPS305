@@ -1,0 +1,331 @@
+export interface DetailedScheme {
+  id: string;
+  name: string;
+  nameLocal: string;
+  type: 'central' | 'state';
+  ministry: string;
+  ministryLocal: string;
+  category: 'Food Processing' | 'Dairy' | 'Micro-enterprise' | 'Women' | 'Agriculture';
+  benefitType: 'Credit / Loan' | 'Capital Subsidy' | 'Direct Incentive' | 'Training / Grant';
+  eligibilityStatus: 'likely' | 'missing-info' | 'not-eligible';
+  benefitSummary: string;
+  benefitSummaryLocal: string;
+  benefitAmount: string;
+  whyMatched: string;
+  whyMatchedLocal: string;
+  docsReadyCount: number;
+  docsTotalCount: number;
+  officialSourceUrl: string;
+  officialSourceDomain: string;
+  isDemoDataset: boolean;
+  matchScore: number;
+  deadline?: string;
+  suitabilityScore: 'High' | 'Medium' | 'Low';
+  nextStep: string;
+  nextStepLocal: string;
+  whoCanApply: string;
+  whoCanApplyLocal: string;
+  criteriaSatisfied: string[];
+  criteriaMissing: string[];
+  requiredDocs: { name: string; status: 'available' | 'missing' }[];
+  applicationSteps: { step: number; title: string; desc: string }[];
+  verificationStatus: 'Rule-Engine Verified (100% Deterministic)' | 'Requires Institutional Approval';
+}
+
+export const detailedSchemes: DetailedScheme[] = [
+  {
+    id: 'sch_pmfme',
+    name: 'PM Formalisation of Micro Food Processing Enterprises (PMFME)',
+    nameLocal: 'PM మైక్రో ఫుడ్ ప్రాసెసింగ్ ఎంటర్‌ప్రైజెస్ ఫార్మలైజేషన్ (PMFME)',
+    type: 'central',
+    ministry: 'Ministry of Food Processing Industries (MoFPI)',
+    ministryLocal: 'ఫుడ్ ప్రాసెసింగ్ పరిశ్రమల మంత్రిత్వ శాఖ',
+    category: 'Food Processing',
+    benefitType: 'Capital Subsidy',
+    eligibilityStatus: 'missing-info',
+    benefitSummary: '35% Credit-linked capital subsidy up to ₹10 Lakh for dairy processing & packaging upgrades.',
+    benefitSummaryLocal: 'పాల ప్రాసెసింగ్ మరియు ప్యాకేజింగ్ అప్‌గ్రేడ్ కోసం 35% క్రెడిట్-లింక్డ్ సబ్సిడీ (గరిష్టంగా ₹10 లక్షలు).',
+    benefitAmount: 'Up to ₹10,00,000 (35% subsidy)',
+    whyMatched: 'Your business operates in the East Godavari Dairy & Milk Processing ODOP (One District One Product) cluster.',
+    whyMatchedLocal: 'మీ వ్యాపారం తూర్పు గోదావరి జిల్లా డెయిరీ ODOP క్లస్టర్ పరిధిలో పనిచేస్తోంది.',
+    docsReadyCount: 3,
+    docsTotalCount: 5,
+    officialSourceUrl: 'https://pmfme.mofpi.gov.in',
+    officialSourceDomain: 'pmfme.mofpi.gov.in',
+    isDemoDataset: true,
+    matchScore: 92,
+    deadline: 'Open year-round',
+    suitabilityScore: 'High',
+    nextStep: 'Upload Udyam Registration & basic FSSAI draft to complete claim',
+    nextStepLocal: 'క్లెయిమ్ పూర్తి చేయడానికి ఉద్యమ్ రిజిస్ట్రేషన్ మరియు FSSAI డ్రాఫ్ట్‌ను అప్‌లోడ్ చేయండి',
+    whoCanApply: 'Existing micro food processing & dairy entrepreneurs, SHG members, and producer cooperatives.',
+    whoCanApplyLocal: 'ప్రస్తుత ఆహార ప్రాసెసింగ్ & పాల వ్యాపారవేత్తలు, స్వయం సహాయక సంఘాల సభ్యులు.',
+    criteriaSatisfied: [
+      'Andhra Pradesh location supported (East Godavari ODOP Dairy cluster)',
+      'Micro-business enterprise with verified turnover under ₹50 Lakh',
+      'Active value-added dairy activity (milk, curd, ghee processing)',
+      'Bank account in good standing with positive cashflow history',
+    ],
+    criteriaMissing: [
+      'Udyam Registration certificate not yet uploaded',
+      'Basic FSSAI Food Safety registration certificate pending',
+    ],
+    requiredDocs: [
+      { name: 'Aadhaar Card', status: 'available' },
+      { name: 'PAN Card', status: 'available' },
+      { name: 'Bank Passbook (6 mo. records)', status: 'available' },
+      { name: 'Udyam Registration', status: 'missing' },
+      { name: 'FSSAI Registration', status: 'missing' },
+    ],
+    applicationSteps: [
+      { step: 1, title: 'Document Preparation', desc: 'Generate free Udyam certificate using your Aadhaar and bank details.' },
+      { step: 2, title: 'Online Application', desc: 'Submit application on MoFPI PMFME national portal with bank choice.' },
+      { step: 3, title: 'District Committee Scrutiny', desc: 'District Level Screening Committee (DLSC) verifies your dairy unit.' },
+      { step: 4, title: 'Subsidy Disbursement', desc: '35% subsidy credited directly to your bank loan account.' },
+    ],
+    verificationStatus: 'Rule-Engine Verified (100% Deterministic)',
+  },
+  {
+    id: 'sch_mudra',
+    name: 'Pradhan Mantri MUDRA Yojana (PMMY — Shishu & Kishore)',
+    nameLocal: 'ప్రధాన మంత్రి ముద్ర యోజన (PMMY — శిశు & కిశోర్)',
+    type: 'central',
+    ministry: 'Ministry of Finance / Department of Financial Services',
+    ministryLocal: 'ఆర్థిక మంత్రిత్వ శాఖ',
+    category: 'Micro-enterprise',
+    benefitType: 'Credit / Loan',
+    eligibilityStatus: 'likely',
+    benefitSummary: 'Collateral-free business loan up to ₹50,000 (Shishu) or ₹5 Lakh (Kishore) at low interest.',
+    benefitSummaryLocal: 'ఎలాంటి హామీ లేకుండా ₹50,000 (శిశు) లేదా ₹5 లక్షల (కిశోర్) వరకు తక్కువ వడ్డీ రుణం.',
+    benefitAmount: '₹50,000 – ₹5,00,000 (0% Collateral)',
+    whyMatched: 'Verified KYC, 1–3 years vintage, and consistent daily khata cashflow records meet bank lending rules.',
+    whyMatchedLocal: 'ధృవీకరించబడిన KYC మరియు రోజువారీ ఖాతా రికార్డులు బ్యాంక్ రుణ నిబంధనలకు సరిపోతాయి.',
+    docsReadyCount: 3,
+    docsTotalCount: 4,
+    officialSourceUrl: 'https://www.mudra.org.in',
+    officialSourceDomain: 'mudra.org.in',
+    isDemoDataset: true,
+    matchScore: 96,
+    deadline: 'Open throughout FY 2026-27',
+    suitabilityScore: 'High',
+    nextStep: 'Generate 1-click credit passport report for submission to local bank branch',
+    nextStepLocal: 'స్థానిక బ్యాంక్ బ్రాంచ్‌లో సమర్పించడానికి 1-క్లిక్ క్రెడిట్ పాస్‌పోర్ట్ నివేదికను రూపొందించండి',
+    whoCanApply: 'Non-corporate, non-farm small/micro enterprises including dairy, artisans, retail and services.',
+    whoCanApplyLocal: 'పాడి, చేతిపనులు, రిటైల్ మరియు సేవా రంగానికి చెందిన చిన్న వ్యాపార యజమానులు.',
+    criteriaSatisfied: [
+      'Non-farm / allied agricultural micro enterprise',
+      'Verified identity and residence (Aadhaar & PAN valid)',
+      'Record consistency above 80% with proven monthly profit of ₹17,350',
+      'No active default flags in institutional credit bureau registry',
+    ],
+    criteriaMissing: [
+      'Equipment / milch cow purchase quotation from certified vendor (required for Kishore tier)',
+    ],
+    requiredDocs: [
+      { name: 'Aadhaar Card', status: 'available' },
+      { name: 'PAN Card', status: 'available' },
+      { name: 'Bank Passbook & 6 Mo. Khata', status: 'available' },
+      { name: 'Vendor Quotation (for >₹50k)', status: 'missing' },
+    ],
+    applicationSteps: [
+      { step: 1, title: 'Credit Passport Download', desc: 'Download verified digital khata ledger statement.' },
+      { step: 2, title: 'Bank Application Submission', desc: 'Submit 1-page MUDRA application at SBI / Andhra Pragathi Grameena Bank.' },
+      { step: 3, title: 'Direct Credit Sanction', desc: 'Loan sanctioned and disbursed within 7 to 10 working days.' },
+    ],
+    verificationStatus: 'Rule-Engine Verified (100% Deterministic)',
+  },
+  {
+    id: 'sch_standup',
+    name: 'Stand-Up India Scheme for Women Entrepreneurs',
+    nameLocal: 'స్టాండ్-అప్ ఇండియా మహిళా పారిశ్రామికవేత్తల పథకం',
+    type: 'central',
+    ministry: 'Ministry of Finance / SIDBI',
+    ministryLocal: 'ఆర్థిక మంత్రిత్వ శాఖ / SIDBI',
+    category: 'Women',
+    benefitType: 'Credit / Loan',
+    eligibilityStatus: 'missing-info',
+    benefitSummary: 'Bank credit between ₹10 Lakh and ₹1 Crore for setting up commercial dairy & chilling plants.',
+    benefitSummaryLocal: 'వాణిజ్య పాల శీతలీకరణ ప్లాంట్ల ఏర్పాటుకు ₹10 లక్షల నుండి ₹1 కోటి వరకు బ్యాంక్ రుణం.',
+    benefitAmount: '₹10,00,000 – ₹1,00,00,000',
+    whyMatched: 'Woman sole proprietor (Lakshmi Devi) operating in the productive allied agri-business sector.',
+    whyMatchedLocal: 'వ్యవసాయ అనుబంధ రంగంలో పనిచేస్తున్న మహిళా వ్యాపారవేత్త (లక్ష్మీ దేవి).',
+    docsReadyCount: 3,
+    docsTotalCount: 6,
+    officialSourceUrl: 'https://www.standupmitra.in',
+    officialSourceDomain: 'standupmitra.in',
+    isDemoDataset: true,
+    matchScore: 84,
+    deadline: 'March 31, 2027',
+    suitabilityScore: 'Medium',
+    nextStep: 'Prepare formal project appraisal report and obtain Udyam MSME number',
+    nextStepLocal: 'ప్రాజెక్ట్ రిపోర్ట్‌ను సిద్ధం చేయండి మరియు ఉద్యమ్ MSME నంబర్‌ను పొందండి',
+    whoCanApply: 'SC/ST and/or Woman entrepreneurs setting up a greenfield manufacturing, service or agri-allied unit.',
+    whoCanApplyLocal: 'గ్రీన్‌ఫీల్డ్ యూనిట్లను ఏర్పాటు చేస్తున్న మహిళా లేదా SC/ST పారిశ్రామికవేత్తలు.',
+    criteriaSatisfied: [
+      'Woman entrepreneur holding 100% equity stake in business',
+      'Allied agricultural activity classified under commercial expansion',
+      'Clean repayment history and active bank passbook on file',
+    ],
+    criteriaMissing: [
+      'Detailed Project Report (DPR) for expansion above ₹10 Lakh missing',
+      'Udyam MSME Registration required for enterprise verification',
+      'Income Tax Returns (ITR) / Annual Income Certificate pending',
+    ],
+    requiredDocs: [
+      { name: 'Aadhaar Card', status: 'available' },
+      { name: 'PAN Card', status: 'available' },
+      { name: 'Bank Passbook (12 months)', status: 'available' },
+      { name: 'Udyam Registration', status: 'missing' },
+      { name: 'Detailed Project Report (DPR)', status: 'missing' },
+      { name: 'Annual Income Certificate / ITR', status: 'missing' },
+    ],
+    applicationSteps: [
+      { step: 1, title: 'Portal Registration', desc: 'Register business profile on standupmitra.in.' },
+      { step: 2, title: 'Handholding Agency Connect', desc: 'Connect with NABARD/SIDBI handholding agency for DPR review.' },
+      { step: 3, title: 'Lead Bank Sanction', desc: 'Bank evaluates composite working capital and term loan.' },
+    ],
+    verificationStatus: 'Rule-Engine Verified (100% Deterministic)',
+  },
+  {
+    id: 'sch_ap_dairy',
+    name: 'AP YSR Cheyutha & Dairy Development Incentive Scheme',
+    nameLocal: 'AP YSR చేయూత & పాడి అభివృద్ధి ప్రోత్సాహక పథకం',
+    type: 'state',
+    ministry: 'Government of Andhra Pradesh (Animal Husbandry & Dairy Dept)',
+    ministryLocal: 'ఆంధ్రప్రదేశ్ ప్రభుత్వం (పశుసంవర్ధక & పాడి శాఖ)',
+    category: 'Dairy',
+    benefitType: 'Direct Incentive',
+    eligibilityStatus: 'likely',
+    benefitSummary: '₹18,750/year direct grant + 50% subsidy on cattle feed, chaff cutters, and BMCU tie-ups.',
+    benefitSummaryLocal: 'సంవత్సరానికి ₹18,750 ప్రత్యక్ష సహాయం + పశువుల దాణా మరియు పరికరాలపై 50% సబ్సిడీ.',
+    benefitAmount: '₹18,750/yr direct + 50% subsidy',
+    whyMatched: 'Resident of East Godavari, AP with active dairy herd and direct supply to village milk collection center.',
+    whyMatchedLocal: 'తూర్పు గోదావరి నివాసి, పాడి పశువులు కలిగి గ్రామ పాల కేంద్రానికి సరఫరా చేస్తున్నారు.',
+    docsReadyCount: 4,
+    docsTotalCount: 4,
+    officialSourceUrl: 'https://ahd.ap.gov.in',
+    officialSourceDomain: 'ahd.ap.gov.in',
+    isDemoDataset: true,
+    matchScore: 98,
+    deadline: 'Annual enrollment cycle',
+    suitabilityScore: 'High',
+    nextStep: 'Present village Rythu Bharosa Kendra (RBK) verification slip to local animal husbandry assistant',
+    nextStepLocal: 'రైతు భరోసా కేంద్రం (RBK) స్లిప్‌ను స్థానిక పశుసంవర్ధక సహాయకుడికి చూపించండి',
+    whoCanApply: 'Women dairy farmers in Andhra Pradesh with registered cattle and Rythu Bharosa Kendra registration.',
+    whoCanApplyLocal: 'ఆంధ్రప్రదేశ్‌లోని మహిళా పాడి రైతులు (రైతు భరోసా కేంద్రం ద్వారా).',
+    criteriaSatisfied: [
+      'Resident of Andhra Pradesh (East Godavari district verified)',
+      'Woman dairy farmer running active milch cattle micro-unit',
+      'Linked Aadhaar-seeded savings account with local bank branch',
+      'Active supply to Village Milk Producers Association (VMPCS / Amul-AP partner)',
+    ],
+    criteriaMissing: [],
+    requiredDocs: [
+      { name: 'Aadhaar Card', status: 'available' },
+      { name: 'PAN Card', status: 'available' },
+      { name: 'Bank Passbook', status: 'available' },
+      { name: 'Village RBK Dairy Card', status: 'available' },
+    ],
+    applicationSteps: [
+      { step: 1, title: 'RBK Verification', desc: 'Visit local Rythu Bharosa Kendra for physical cattle geo-tagging.' },
+      { step: 2, title: 'Gram Sabha Enrolment', desc: 'Velfare assistant includes beneficiary in Cheyutha direct transfer registry.' },
+      { step: 3, title: 'Direct Benefit Transfer (DBT)', desc: 'Funds credited directly to Aadhaar-linked bank account annually.' },
+    ],
+    verificationStatus: 'Rule-Engine Verified (100% Deterministic)',
+  },
+  {
+    id: 'sch_nlm',
+    name: 'National Livestock Mission (NLM — Dairy Fodder & Feed Infrastructure)',
+    nameLocal: 'జాతీయ పశుసంపద మిషన్ (NLM — దాణా & మౌలిక సదుపాయాలు)',
+    type: 'central',
+    ministry: 'Ministry of Fisheries, Animal Husbandry & Dairying',
+    ministryLocal: 'పశుసంవర్ధక & పాడి పరిశ్రమ మంత్రిత్వ శాఖ',
+    category: 'Dairy',
+    benefitType: 'Capital Subsidy',
+    eligibilityStatus: 'missing-info',
+    benefitSummary: '50% one-time capital subsidy up to ₹25 Lakh for establishing silage making & fodder units.',
+    benefitSummaryLocal: 'సైలేజ్ తయారీ మరియు దాణా నిల్వ యూనిట్ల ఏర్పాటుకు 50% సబ్సిడీ (గరిష్టంగా ₹25 లక్షలు).',
+    benefitAmount: '50% Capital Subsidy (up to ₹25L)',
+    whyMatched: 'Your recurring ₹12,500/month feed expenses qualify for fodder production & silage block cost-reduction.',
+    whyMatchedLocal: 'మీ దాణా ఖర్చులు (నెలకి ₹12,500) పశుగ్రాస ఉత్పత్తి సబ్సిడీకి అర్హత కలిగి ఉన్నాయి.',
+    docsReadyCount: 3,
+    docsTotalCount: 5,
+    officialSourceUrl: 'https://nlm.udyamimitra.in',
+    officialSourceDomain: 'nlm.udyamimitra.in',
+    isDemoDataset: true,
+    matchScore: 88,
+    deadline: 'December 31, 2026',
+    suitabilityScore: 'Medium',
+    nextStep: 'Submit land lease / ownership deed and obtain state animal husbandry NOC',
+    nextStepLocal: 'భూమి లీజు పత్రం సమర్పించి పశుసంవర్ధక శాఖ NOC పొందండి',
+    whoCanApply: 'Individual dairy farmers, SHGs, JLGs, Farmer Producer Organizations (FPOs).',
+    whoCanApplyLocal: 'వ్యక్తిగత పాడి రైతులు, స్వయం సహాయక సంఘాలు (SHGs), FPOs.',
+    criteriaSatisfied: [
+      'Existing dairy farm operation with verified milk production',
+      'KYC documents (Aadhaar, PAN, Bank records) in order',
+      'Demonstrated demand for balanced animal feed and silage in district',
+    ],
+    criteriaMissing: [
+      'Land ownership deed or 5-year registered lease agreement missing',
+      'State Animal Husbandry Department preliminary NOC pending',
+    ],
+    requiredDocs: [
+      { name: 'Aadhaar Card', status: 'available' },
+      { name: 'PAN Card', status: 'available' },
+      { name: 'Bank Passbook', status: 'available' },
+      { name: 'Land Title / Lease Deed', status: 'missing' },
+      { name: 'District Animal Husbandry NOC', status: 'missing' },
+    ],
+    applicationSteps: [
+      { step: 1, title: 'NLM Portal Application', desc: 'Submit project proposal on nlm.udyamimitra.in portal.' },
+      { step: 2, title: 'Bank Appraisal', desc: 'Commercial bank approves term loan portion.' },
+      { step: 3, title: 'State Committee Clearance', desc: 'State Level Executive Committee approves 50% capital subsidy.' },
+    ],
+    verificationStatus: 'Rule-Engine Verified (100% Deterministic)',
+  },
+  {
+    id: 'sch_pmkisan',
+    name: 'PM Kisan Samman Nidhi (Allied Farmer Component)',
+    nameLocal: 'పీఎం కిసాన్ సమ్మాన్ నిధి (రైతు ఆదాయ సహాయం)',
+    type: 'central',
+    ministry: 'Ministry of Agriculture & Farmers Welfare',
+    ministryLocal: 'వ్యవసాయ మంత్రిత్వ శాఖ',
+    category: 'Agriculture',
+    benefitType: 'Direct Incentive',
+    eligibilityStatus: 'not-eligible',
+    benefitSummary: 'Direct annual income support of ₹6,000 in three equal installments of ₹2,000.',
+    benefitSummaryLocal: 'సంవత్సరానికి ₹6,000 ప్రత్యక్ష ఆదాయ సహాయం (3 వాయిదాలలో).',
+    benefitAmount: '₹6,000 / year',
+    whyMatched: 'Evaluated against agricultural land-holding criteria for farming families.',
+    whyMatchedLocal: 'రైతు కుటుంబాల భూమి యాజమాన్య ప్రమాణాల ఆధారంగా పరిశీలించబడింది.',
+    docsReadyCount: 3,
+    docsTotalCount: 4,
+    officialSourceUrl: 'https://pmkisan.gov.in',
+    officialSourceDomain: 'pmkisan.gov.in',
+    isDemoDataset: true,
+    matchScore: 48,
+    suitabilityScore: 'Low',
+    nextStep: 'Not applicable without registered agricultural land Pattadar passbook',
+    nextStepLocal: 'వ్యవసాయ భూమి పట్టాదారు పాస్‌బుక్ లేకుండా వర్తించదు',
+    whoCanApply: 'Small and marginal landholder farmer families with cultivable landholding in their names.',
+    whoCanApplyLocal: 'స్వంత వ్యవసాయ భూమి కలిగిన చిన్న మరియు సన్నకారు రైతు కుటుంబాలు.',
+    criteriaSatisfied: [
+      'Aadhaar-seeded bank account verified',
+      'Active agricultural allied activity',
+    ],
+    criteriaMissing: [
+      'Agricultural land title deed (Pattadar Passbook / RoR-1B) in applicant name not found on record',
+      'Applicant registered as tenant dairy operator rather than landowning farmer',
+    ],
+    requiredDocs: [
+      { name: 'Aadhaar Card', status: 'available' },
+      { name: 'PAN Card', status: 'available' },
+      { name: 'Bank Passbook', status: 'available' },
+      { name: 'Agricultural Land Title (RoR-1B)', status: 'missing' },
+    ],
+    applicationSteps: [
+      { step: 1, title: 'Land Record Seeding', desc: 'Requires revenue department land title synchronization.' },
+    ],
+    verificationStatus: 'Rule-Engine Verified (100% Deterministic)',
+  },
+];
